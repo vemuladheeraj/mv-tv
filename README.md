@@ -15,12 +15,12 @@ You install MvTV from your computer over adb, using either a ready-made APK or o
 
 Pick one.
 
-**Option A: download it (easiest).** Download `MvTV-1.0.0-release.apk` from the [latest release](<repository-url>/releases/latest). The only tool you need is `adb`, part of Google's [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools): download and unzip it.
+**Option A: download it (easiest).** Download `MvTV-1.0.0-release.apk` from the [latest release](https://github.com/vemuladheeraj/mv-tv/releases/latest). The only tool you need is `adb`, part of Google's [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools): download and unzip it.
 
 **Option B: build it from the source.** Install [Git](https://git-scm.com/downloads) and [Android Studio](https://developer.android.com/studio). In Android Studio's SDK Manager install **Android SDK Platform 37.0**, **Build-Tools 36.0.0** and **Platform-Tools** (which contains `adb`). Then get the code:
 
 ```powershell
-git clone <repository-url> MvTV
+git clone https://github.com/vemuladheeraj/mv-tv MvTV
 ```
 
 ```powershell
