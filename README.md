@@ -9,13 +9,15 @@ A cleaner, smarter and more personal TV experience: a lightweight home-screen re
 
 ## Install it on your TV
 
-You build MvTV from this source and install it from your computer over adb. It takes a computer and a TV on the same network. So far it has been tried on one real TV (Xiaomi MiTV-MZTU0, Google TV, Android 14); other models may behave differently. It needs Android 7.0 or newer.
+You install MvTV from your computer over adb, using either a ready-made APK or one you build yourself. The computer and the TV need to be on the same network. So far it has been tried on one real TV (Xiaomi MiTV-MZTU0, Google TV, Android 14); other models may behave differently. It needs Android 7.0 or newer.
 
-### 1. Get the tools
+### 1. Get the APK
 
-Install [Git](https://git-scm.com/downloads) and [Android Studio](https://developer.android.com/studio). In Android Studio's SDK Manager install **Android SDK Platform 37.0**, **Build-Tools 36.0.0** and **Platform-Tools** (which contains `adb`).
+Pick one.
 
-### 2. Get the code and build it
+**Option A: download it (easiest).** Download `MvTV-1.0.0-release.apk` from the [latest release](<repository-url>/releases/latest). The only tool you need is `adb`, part of Google's [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools): download and unzip it.
+
+**Option B: build it from the source.** Install [Git](https://git-scm.com/downloads) and [Android Studio](https://developer.android.com/studio). In Android Studio's SDK Manager install **Android SDK Platform 37.0**, **Build-Tools 36.0.0** and **Platform-Tools** (which contains `adb`). Then get the code:
 
 ```powershell
 git clone <repository-url> MvTV
@@ -41,16 +43,16 @@ sh gradlew :app:assembleRelease
 
 The APK is written to `app/build/outputs/apk/release/app-release.apk`. Building outside Android Studio needs `JAVA_HOME` pointing at JDK 17 or newer.
 
-### 3. Turn on debugging on the TV
+### 2. Turn on debugging on the TV
 
 Menu names differ between brands. On most Google TV and Android TV sets:
 
 1. **Settings → System → About**, then press OK on **Android TV OS build** seven times to unlock Developer options.
 2. In **Settings → System → Developer options**, turn on **Wireless debugging** (or **Network debugging** / **USB debugging** on older sets).
 
-### 4. Connect with adb
+### 3. Connect with adb
 
-`adb` is in the `platform-tools` folder of your Android SDK; add that folder to your `PATH` or run it from there.
+`adb` is in the `platform-tools` folder (the one you unzipped, or the one in your Android SDK); add that folder to your `PATH` or run it from there.
 
 With **Wireless debugging**, choose **Pair device with pairing code** on the TV, then use the address and code it shows:
 
@@ -78,7 +80,15 @@ adb devices
 
 If more than one device is listed, add `-s <device-name>` after `adb` in the commands below.
 
-### 5. Install and open MvTV
+### 4. Install and open MvTV
+
+If you downloaded the APK, run this in the folder that holds it:
+
+```powershell
+adb install -r MvTV-1.0.0-release.apk
+```
+
+If you built it yourself:
 
 ```powershell
 adb install -r app/build/outputs/apk/release/app-release.apk
@@ -88,7 +98,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 adb shell am start -n com.mvtv/.MainActivity
 ```
 
-### 6. Make the Home button open MvTV
+### 5. Make the Home button open MvTV
 
 Many TVs, including Google TV sets, keep opening their own home screen. MvTV has an accessibility service for this, off until you switch it on. Open the TV's accessibility settings:
 
@@ -104,7 +114,7 @@ The service is only told when the Google TV or Android TV home screen opens, and
 
 ### Update, switch back or remove
 
-- **Update:** pull the new code, build, and run the install command again. Check that the accessibility switch is still on.
+- **Update:** download the newer APK (or pull the new code and build), then run the install command again. Check that the accessibility switch is still on.
 - **Back to the TV's home screen:** switch **MvTV as home screen** off.
 - **Remove:**
 
@@ -112,7 +122,7 @@ The service is only told when the Google TV or Android TV home screen opens, and
 adb uninstall com.mvtv
 ```
 
-The build is signed with your computer's debug key. To install a build made on a different computer, remove MvTV first.
+A downloaded APK and one you build are signed with different keys. To switch between them, or to install a build from another computer, remove MvTV first.
 
 ### If something goes wrong
 
@@ -149,7 +159,7 @@ Taken on a Xiaomi MiTV-MZTU0 (Google TV, Android 14). App names and logos belong
 
 ## Other ways to set the home screen
 
-Most people only need step 6 above. These are the alternatives that were tried.
+Most people only need step 5 above. These are the alternatives that were tried.
 
 1. In MvTV open **Settings → Default launcher → Use MvTV as home screen**. If the TV offers a chooser, accept it.
 2. If nothing happens, the manufacturer does not expose a home-app setting. Try:

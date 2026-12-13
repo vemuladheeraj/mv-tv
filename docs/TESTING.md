@@ -55,7 +55,7 @@ Xiaomi MiTV-MZTU0, Google TV, Android 14 (API 34), 3840 x 2160 panel, release AP
 
 The "MvTV as home screen" accessibility service was added after these checks and has no automated tests. With it switched on (Settings → Accessibility, listed under Services at the bottom), the Home key sent over adb opened MvTV from TV Settings, from YouTube and from MvTV itself, within 3 seconds. After a TV restart, pressing Home still opened MvTV (checked by hand on the TV).
 
-The package id was changed to `com.mvtv` after the checks above. That build compiled but was not tested or installed.
+The package id was changed to `com.mvtv` after the checks above. The `com.mvtv` release APK was installed on the same TV without running the automated tests; with the accessibility service on, the Home key sent over adb opened it from TV Settings and from YouTube.
 
 ## Not tested
 
