@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF0B0E17" android:pathData="M0,0h108v108h-108z" />
+    <!-- "Mv" monogram. -->
+    <path android:strokeColor="#FFF2EBDD" android:strokeWidth="5" android:fillColor="#00000000"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M27,68v-28l14,17l14,-17v28 M62,50l9.5,18l9.5,-18" />
+</vector>

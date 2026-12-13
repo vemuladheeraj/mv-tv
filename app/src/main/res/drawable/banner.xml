@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#FF0B0E17" android:pathData="M0,0h320v180h-320z" />
+    <!-- Wordmark "MvTV" drawn as strokes so no font is needed. -->
+    <path android:strokeColor="#FFF2EBDD" android:strokeWidth="4" android:fillColor="#00000000"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M97,105v-30l15,18l15,-18v30 M135,85l10,20l10,-20 M163,75h26 M176,75v30 M195,75l14,30l14,-30" />
+</vector>

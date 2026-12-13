@@ -1,0 +1,10 @@
+<resources>
+    <!-- Brand. MvTV is the product name, "My Vision TV" the full name. -->
+    <string name="app_name" translatable="false">MvTV</string>
+    <string name="brand_full_name" translatable="false">My Vision TV</string>
+    <string name="brand_statement">My vision. My entertainment.</string>
+    <string name="brand_tagline">Your TV. Your Way.</string>
+    <string name="brand_description">A cleaner, smarter and more personal TV experience.</string>
+    <string name="home_redirect_label">MvTV as home screen</string>
+    <string name="home_redirect_description">Opens MvTV whenever the TV\'s own home screen appears. MvTV is only told when that home screen opens. It cannot read what is on screen. Turn this off to get the TV\'s home screen back.</string>
+</resources>
